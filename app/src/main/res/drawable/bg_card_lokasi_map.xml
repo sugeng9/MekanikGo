@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="320dp"
+    android:height="120dp"
+    android:viewportWidth="320"
+    android:viewportHeight="120">
+
+    <!-- Latar utama -->
+    <path
+        android:fillColor="#F5F7F6"
+        android:pathData="M18,0 H302 A18,18 0,0 1 320,18 V102 A18,18 0,0 1 302,120 H18 A18,18 0,0 1 0,102 V18 A18,18 0,0 1 18,0 Z" />
+
+    <!-- Area hijau samar -->
+    <path
+        android:fillColor="#E6F1E7"
+        android:pathData="M190,0 L250,0 L222,35 L180,30 Z" />
+
+    <path
+        android:fillColor="#E8F2E9"
+        android:pathData="M250,82 L320,55 L320,120 L270,120 Z" />
+
+    <path
+        android:fillColor="#E8F2E9"
+        android:pathData="M0,75 L35,60 L65,90 L40,120 L0,120 Z" />
+
+    <!-- Jalan utama -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M-10,100 L75,35 L140,65 L205,10 L330,45"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="13"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M55,-10 L100,45 L90,130"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="10"
+        android:strokeLineCap="round" />
+
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M175,-10 L190,45 L250,75 L280,130"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="11"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+
+    <!-- Garis jalan kecil -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M0,45 L55,65 L110,20 L160,0"
+        android:strokeColor="#E4EAE7"
+        android:strokeWidth="2"
+        android:strokeLineCap="round" />
+
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M130,120 L155,85 L215,90 L255,55 L320,25"
+        android:strokeColor="#E4EAE7"
+        android:strokeWidth="2"
+        android:strokeLineCap="round" />
+
+    <!-- Penanda peta -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M245,22 A7,7 0,1 1 259,22 A7,7 0,1 1 245,22" />
+
+    <path
+        android:fillColor="#4285F4"
+        android:pathData="M249,22 A3,3 0,1 1 255,22 A3,3 0,1 1 249,22" />
+
+</vector>

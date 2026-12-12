@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <item
+        android:id="@+id/homeFragment"
+        android:icon="@drawable/ic_home"
+        android:title="Beranda" />
+
+    <item
+        android:id="@+id/pesananFragment"
+        android:icon="@drawable/ic_receipt_long"
+        android:title="Pesanan" />
+
+    <item
+        android:id="@+id/chatPelangganFragment"
+        android:icon="@drawable/ic_chat"
+        android:title="Chat" />
+
+    <item
+        android:id="@+id/notifikasiFragment"
+        android:icon="@drawable/ic_notifications"
+        android:title="Notifikasi" />
+
+
+    <item
+        android:id="@+id/akunFragment"
+        android:icon="@drawable/ic_person2"
+        android:title="Akun" />
+
+</menu>

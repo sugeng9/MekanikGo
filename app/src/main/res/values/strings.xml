@@ -1,0 +1,35 @@
+<resources>
+    <string name="app_name">MekanikGo</string>
+    <string name="hello_blank_fragment">Hello blank fragment</string>
+
+    <!-- KEBIJAKAN PRIVASI MEKANIK -->
+    <string name="privacy_title">Kebijakan Privasi Mekanik</string>
+    <string name="privacy_subtitle">Ketentuan &amp; Perlindungan Data Mitra MekanikGo</string>
+
+    <string name="privacy_sec1_title">1. Pendahuluan</string>
+    <string name="privacy_sec1_desc">Kebijakan Privasi ini menjelaskan bagaimana MekanikGo mengumpulkan, menggunakan, menyimpan, dan melindungi informasi pribadi mitra mekanik saat menggunakan aplikasi panggilan servis MekanikGo.</string>
+
+    <string name="privacy_sec2_title">2. Data yang Dikumpulkan</string>
+    <string name="privacy_sec2_desc">• Data Identitas: Nama lengkap, alamat email, nomor telepon, dan foto profil.\n• Data Profesional: Spesialisasi kendaraan (motor/mobil), jenis layanan yang dikuasai, area layanan, radius jangkauan, tahun pengalaman, dan bio singkat.\n• Data Lokasi GPS Real-Time: Koordinat lokasi saat status On Duty dan saat dalam perjalanan menuju lokasi pelanggan.\n• Data Aktivitas: Riwayat pekerjaan, pesanan selesai, rating ulasan, serta laporan kendala di Pusat Bantuan.</string>
+
+    <string name="privacy_sec3_title">3. Tujuan Penggunaan Data</string>
+    <string name="privacy_sec3_desc">• Mencocokkan pesanan servis pelanggan dengan mekanik terdekat yang sesuai spesialisasi.\n• Menampilkan informasi profil profesional mekanik kepada pelanggan.\n• Menyediakan navigasi rute lokasi pelanggan.\n• Penanganan laporan masalah dan layanan bantuan mitra.</string>
+
+    <string name="privacy_sec4_title">4. Data Lokasi GPS</string>
+    <string name="privacy_sec4_desc">Data lokasi GPS hanya diambil secara aktif ketika status saklar Anda di-set ke \'On Duty\' atau saat Anda sedang menjalankan pesanan aktif. Pelacakan GPS otomatis dihentikan saat Anda mengubah status menjadi \'Off Duty\'.</string>
+
+    <string name="privacy_sec5_title">5. Data yang Terlihat oleh Pelanggan</string>
+    <string name="privacy_sec5_desc">Pelanggan yang memesan layanan Anda hanya dapat melihat informasi berupa: nama lengkap, foto profil, rating rata-rata, pengalaman bertahun-tahun, serta posisi lokasi real-time Anda selama proses perbaikan berlangsung.</string>
+
+    <string name="privacy_sec6_title">6. Penyimpanan &amp; Keamanan Data</string>
+    <string name="privacy_sec6_desc">Seluruh data tersimpan secara terenkripsi menggunakan layanan cloud terpercaya Firebase (Authentication &amp; Firestore) dengan hak akses terbatas dan diproteksi sesuai standar keamanan tinggi.</string>
+
+    <string name="privacy_sec7_title">7. Pembagian Data</string>
+    <string name="privacy_sec7_desc">MekanikGo berkomitmen tidak pernah menjual atau menyewakan data pribadi mekanik kepada pihak ketiga. Data hanya dibagikan kepada pelanggan terkait pesanan aktif dan admin bengkel induk.</string>
+
+    <string name="privacy_sec8_title">8. Hak &amp; Pengaturan Mekanik</string>
+    <string name="privacy_sec8_desc">Anda berhak melihat dan memperbarui informasi pribadi maupun profesional Anda kapan saja melalui menu Edit Profil. Anda juga berhak mengajukan permohonan penutupan/penghapusan akun dengan menghubungi Admin Bengkel.</string>
+
+    <string name="privacy_sec9_title">9. Perubahan Kebijakan &amp; Kontak</string>
+    <string name="privacy_sec9_desc">Kebijakan ini dapat diperbarui sewaktu-waktu sesuai perkembangan fitur. Pembaruan terakhir: 13 Oktober 2026.\nJika ada pertanyaan, hubungi kami via email: privacy@mekanikgo.com atau via Pusat Bantuan.</string>
+</resources>

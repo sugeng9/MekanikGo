@@ -1,0 +1,354 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/loginFragment">
+
+    <fragment
+        android:id="@+id/loginFragment"
+        android:name="com.example.mekanikgo.ui_pelanggan.login.Loginpelangganfragment"
+        android:label="LoginFragment">
+
+        <action
+            android:id="@+id/action_loginFragment_to_registerFragment"
+            app:destination="@id/registerFragment"/>
+
+        <action
+            android:id="@+id/action_loginFragment_to_homeFragment"
+            app:destination="@id/homeFragment"
+            app:popUpTo="@id/loginFragment"
+            app:popUpToInclusive="true"/>
+
+    </fragment>
+
+    <fragment
+        android:id="@+id/registerFragment"
+        android:name="com.example.mekanikgo.ui_pelanggan.register.RegisterFragment"
+        android:label="RegisterFragment">
+
+        <action
+            android:id="@+id/action_registerFragment_to_loginFragment"
+            app:destination="@id/loginFragment"/>
+
+    </fragment>
+
+    <fragment
+        android:id="@+id/homeFragment"
+        android:name="com.example.mekanikgo.ui_pelanggan.beranda.BerandaPelangganFragment"
+        android:label="home">
+
+        <action
+            android:id="@+id/action_homeFragment_to_detailBengkelFragment"
+            app:destination="@id/detailBengkelFragment"/>
+
+        <action
+            android:id="@+id/action_homeFragment_to_searchFragment"
+            app:destination="@id/searchFragment"/>
+
+        <action
+            android:id="@+id/action_homeFragment_to_notifikasiFragment"
+            app:destination="@id/notifikasiFragment"/>
+
+        <action
+            android:id="@+id/action_homeFragment_to_servisMotorFragment"
+            app:destination="@id/servisMotorFragment"/>
+
+        <action
+            android:id="@+id/action_homeFragment_to_gantiAkiFragment"
+            app:destination="@id/gantiAkiFragment" />
+
+        <action
+            android:id="@+id/action_homeFragment_to_gantiOliFragment"
+            app:destination="@id/gantiOliFragment" />
+
+        <action
+            android:id="@+id/action_homeFragment_to_gantiBanFragment"
+            app:destination="@id/gantiBanFragment" />
+
+        <action
+            android:id="@+id/action_homeFragment_to_servisRemFragment"
+            app:destination="@id/servisRemFragment" />
+
+    </fragment>
+
+    <fragment
+        android:id="@+id/detailBengkelFragment"
+        android:name="com.example.mekanikgo.ui_pelanggan.informasi_bengkel.DetailBengkelFragment"
+        android:label="Detail Bengkel">
+
+        <action
+            android:id="@+id/action_detailBengkelFragment_to_pemesananFragment"
+            app:destination="@id/pemesananFragment"/>
+
+        <action
+            android:id="@+id/action_detailBengkelFragment_to_semuaUlasanBengkelFragment"
+            app:destination="@id/semuaUlasanBengkelFragment"/>
+
+        <action
+            android:id="@+id/action_detailBengkelFragment_to_daftarLayananBengkelFragment"
+            app:destination="@id/daftarLayananBengkelFragment"/>
+
+    </fragment>
+
+    <fragment
+        android:id="@+id/pemesananFragment"
+        android:name="com.example.mekanikgo.ui_pelanggan.form_pemesanan.IsiDetailPesananFragment"
+        android:label="PemesananFragment">
+
+        <action
+            android:id="@+id/action_pemesananFragment_to_jadwalFragment"
+            app:destination="@id/jadwalFragment"/>
+
+        <action
+            android:id="@+id/action_pemesananFragment_to_lokasiSayaFragment"
+            app:destination="@id/lokasiSayaFragment"/>
+
+    </fragment>
+
+    <fragment
+        android:id="@+id/jadwalFragment"
+        android:name="com.example.mekanikgo.ui_pelanggan.form_pemesanan.JadwalFragment"
+        android:label="JadwalFragment">
+
+        <action
+            android:id="@+id/action_jadwalFragment_to_konfirmasiFragment"
+            app:destination="@id/konfirmasiFragment"/>
+
+    </fragment>
+
+    <fragment
+        android:id="@+id/konfirmasiFragment"
+        android:name="com.example.mekanikgo.ui_pelanggan.form_pemesanan.KonfirmasiPesananFragment"
+        android:label="KonfirmasiFragment">
+
+        <action
+            android:id="@+id/action_konfirmasiFragment_to_pesananBerhasilFragment"
+            app:destination="@+id/pesananBerhasilFragment"/>
+    </fragment>
+
+    <fragment
+        android:id="@+id/pesananBerhasilFragment"
+        android:name="com.example.mekanikgo.ui_pelanggan.form_pemesanan.PesananBerhasilFragment"
+        android:label="Pesanan Berhasil">
+
+        <action
+            android:id="@+id/action_pesananBerhasilFragment_to_homeFragment"
+            app:destination="@id/homeFragment"
+            app:popUpTo="@id/homeFragment"
+            app:popUpToInclusive="false"
+            app:launchSingleTop="true"/>
+
+        <action
+            android:id="@+id/action_pesananBerhasilFragment_to_pesananFragment"
+            app:destination="@id/pesananFragment"
+            app:popUpTo="@id/homeFragment"
+            app:popUpToInclusive="false"
+            app:launchSingleTop="true"/>
+
+    </fragment>
+
+    <fragment
+        android:id="@+id/pesananFragment"
+        android:name="com.example.mekanikgo.ui_pelanggan.menu_pesanan.PesananPelangganFragment"
+        android:label="Pesanan">
+
+        <action
+            android:id="@+id/action_pesananFragment_to_detailPesananFragment"
+            app:destination="@id/detailPesananFragment"/>
+
+        <action
+            android:id="@+id/action_pesananFragment_to_beriPenilaianFragment"
+            app:destination="@id/beriPenilaianFragment"/>
+
+    </fragment>
+
+    <fragment
+        android:id="@+id/detailPesananFragment"
+        android:name="com.example.mekanikgo.ui_pelanggan.menu_pesanan.DetailPesananPelangganFragment"
+        android:label="Detail Pesanan">
+
+        <action
+            android:id="@+id/action_detailPesananFragment_to_beriPenilaianFragment"
+            app:destination="@id/beriPenilaianFragment" />
+
+        <action
+            android:id="@+id/action_detailPesananFragment_to_pembayaranFragment"
+            app:destination="@id/pembayaranFragment" />
+
+    </fragment>
+
+    <fragment
+        android:id="@+id/beriPenilaianFragment"
+        android:name="com.example.mekanikgo.ui_pelanggan.rating.BeriPenilaianFragment"
+        android:label="Beri Penilaian" />
+
+    <fragment
+        android:id="@+id/pembayaranFragment"
+        android:name="com.example.mekanikgo.ui_pelanggan.pembayaran.PembayaranFragment"
+        android:label="Pembayaran" />
+
+    <fragment
+        android:id="@+id/notifikasiFragment"
+        android:name="com.example.mekanikgo.ui_pelanggan.notifikasi.NotifikasiPelangganFragment"
+        android:label="Notifikasi" />
+
+    <fragment
+        android:id="@+id/chatPelangganFragment"
+        android:name="com.example.mekanikgo.ui_pelanggan.chat.ChatPelangganFragment"
+        android:label="Chat">
+
+        <action
+            android:id="@+id/action_chatPelangganFragment_to_chatDetailPelangganFragment"
+            app:destination="@id/chatDetailPelangganFragment" />
+
+    </fragment>
+
+    <fragment
+        android:id="@+id/akunFragment"
+        android:name="com.example.mekanikgo.ui_pelanggan.akun.AkunPelangganFragment"
+        android:label="Akun">
+
+        <action
+            android:id="@+id/action_akunFragment_to_editProfilFragment"
+            app:destination="@id/editProfilFragment"/>
+
+        <action
+            android:id="@+id/action_akunFragment_to_riwayatPesananFragment"
+            app:destination="@id/riwayatPesananFragment" />
+
+        <action
+            android:id="@+id/action_akunFragment_to_ubahPasswordFragment"
+            app:destination="@id/ubahPasswordFragment"/>
+
+        <action
+            android:id="@+id/action_akunFragment_to_pusatBantuanPelangganFragment"
+            app:destination="@id/pusatBantuanPelangganFragment"/>
+
+        <action
+            android:id="@+id/action_akunFragment_to_kebijakanPrivasiPelangganFragment"
+            app:destination="@id/kebijakanPrivasiPelangganFragment"/>
+
+    </fragment>
+
+    <fragment
+        android:id="@+id/lokasiSayaFragment"
+        android:name="com.example.mekanikgo.ui_pelanggan.lokasi.LokasiSayaFragment"
+        android:label="Lokasi Saya">
+
+        <action
+            android:id="@+id/action_lokasiSayaFragment_to_tambahLokasiFragment"
+            app:destination="@id/tambahLokasiFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/tambahLokasiFragment"
+        android:name="com.example.mekanikgo.ui_pelanggan.lokasi.TambahLokasiFragment"
+        android:label="Tambah Lokasi" />
+
+    <fragment
+        android:id="@+id/searchFragment"
+        android:name="com.example.mekanikgo.ui_pelanggan.search.SearchFragment"
+        android:label="SearchFragment"
+        tools:layout="@layout/fragment_search">
+
+        <action
+            android:id="@+id/action_searchFragment_to_detailBengkelFragment"
+            app:destination="@id/detailBengkelFragment"/>
+
+    </fragment>
+
+    <fragment
+        android:id="@+id/editProfilFragment"
+        android:name="com.example.mekanikgo.ui_pelanggan.akun.EditProfilPelangganFragment"
+        android:label="Edit Profil" />
+
+    <fragment
+        android:id="@+id/riwayatPesananFragment"
+        android:name="com.example.mekanikgo.ui_pelanggan.akun.RiwayatPesananFragment"
+        android:label="Riwayat Pesanan">
+
+        <action
+            android:id="@+id/action_riwayatPesananFragment_to_detailPesananFragment"
+            app:destination="@id/detailPesananFragment" />
+
+    </fragment>
+
+    <fragment
+        android:id="@+id/ubahPasswordFragment"
+        android:name="com.example.mekanikgo.ui_pelanggan.akun.UbahPasswordPelangganFragment"
+        android:label="Ubah Password" />
+
+    <fragment
+        android:id="@+id/pusatBantuanPelangganFragment"
+        android:name="com.example.mekanikgo.ui_pelanggan.akun.PusatBantuanPelangganFragment"
+        android:label="Pusat Bantuan" />
+
+    <fragment
+        android:id="@+id/kebijakanPrivasiPelangganFragment"
+        android:name="com.example.mekanikgo.ui_pelanggan.akun.KebijakanPrivasiPelangganFragment"
+        android:label="Kebijakan Privasi" />
+
+    <fragment
+        android:id="@+id/servisMotorFragment"
+        android:name="com.example.mekanikgo.ui_pelanggan.layanan_populer.ServisMotorFragment"
+        android:label="Servis Motor"
+        tools:layout="@layout/fragment_servis_motor" />
+
+    <fragment
+        android:id="@+id/gantiAkiFragment"
+        android:name="com.example.mekanikgo.ui_pelanggan.layanan_populer.GantiAkiFragment"
+        android:label="Ganti Aki"
+        tools:layout="@layout/fragment_ganti_aki" />
+
+    <fragment
+        android:id="@+id/gantiOliFragment"
+        android:name="com.example.mekanikgo.ui_pelanggan.layanan_populer.GantiOliFragment"
+        android:label="Ganti Oli"
+        tools:layout="@layout/fragment_ganti_oli" />
+
+    <fragment
+        android:id="@+id/gantiBanFragment"
+        android:name="com.example.mekanikgo.ui_pelanggan.layanan_populer.GantiBanFragment"
+        android:label="Ganti Ban"
+        tools:layout="@layout/fragment_ganti_ban" />
+
+    <fragment
+        android:id="@+id/servisRemFragment"
+        android:name="com.example.mekanikgo.ui_pelanggan.layanan_populer.ServisRemFragment"
+        android:label="Servis Rem"
+        tools:layout="@layout/fragment_servis_rem" />
+
+    <fragment
+        android:id="@+id/chatDetailPelangganFragment"
+        android:name="com.example.mekanikgo.ui_pelanggan.chat.ChatDetailPelangganFragment"
+        android:label="Chat" />
+
+    <fragment
+        android:id="@+id/semuaUlasanBengkelFragment"
+        android:name="com.example.mekanikgo.ui_pelanggan.informasi_bengkel.SemuaUlasanBengkelFragment"
+        android:label="Ulasan Pelanggan" />
+
+    <fragment
+        android:id="@+id/daftarLayananBengkelFragment"
+        android:name="com.example.mekanikgo.ui_pelanggan.informasi_bengkel.DaftarLayananBengkelFragment"
+        android:label="Daftar Layanan Bengkel">
+
+        <action
+            android:id="@+id/action_daftarLayananBengkelFragment_to_detailLayananFragment"
+            app:destination="@id/detailLayananFragment" />
+
+    </fragment>
+
+    <fragment
+        android:id="@+id/detailLayananFragment"
+        android:name="com.example.mekanikgo.ui_pelanggan.informasi_bengkel.DetailLayananFragment"
+        android:label="Detail Layanan">
+
+        <action
+            android:id="@+id/action_detailLayananFragment_to_pemesananFragment"
+            app:destination="@id/pemesananFragment" />
+
+    </fragment>
+
+</navigation>

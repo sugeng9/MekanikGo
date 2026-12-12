@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Saat dicentang -->
+    <item android:state_checked="true">
+        <layer-list>
+
+            <!-- Kotak kuning -->
+            <item>
+                <shape android:shape="rectangle">
+                    <corners android:radius="4dp"/>
+                    <solid android:color="@color/primary_yellow"/>
+                </shape>
+            </item>
+
+            <!-- Centang putih -->
+            <item
+                android:drawable="@drawable/check"
+                android:gravity="center"/>
+
+        </layer-list>
+    </item>
+
+    <!-- Saat belum dicentang -->
+    <item>
+        <shape android:shape="rectangle">
+            <corners android:radius="4dp"/>
+            <solid android:color="@android:color/transparent"/>
+            <stroke
+                android:width="2dp"
+                android:color="#BDBDBD"/>
+        </shape>
+    </item>
+
+</selector>

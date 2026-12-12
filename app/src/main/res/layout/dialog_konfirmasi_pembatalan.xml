@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/bg_dialog_rounded"
+    android:orientation="vertical"
+    android:padding="20dp">
+
+    <!-- HANDLE BAR -->
+    <View
+        android:layout_width="36dp"
+        android:layout_height="4dp"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginBottom="16dp"
+        android:background="@drawable/bg_dot"
+        android:backgroundTint="#CCCCCC" />
+
+    <!-- TITLE & SUBTITLE -->
+    <TextView
+        android:id="@+id/tvJudulPembatalan"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Batalkan pesanan?"
+        android:textColor="#212121"
+        android:textSize="18sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:id="@+id/tvDeskripsiPembatalan"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:text="Pesanan ini belum dikonfirmasi oleh bengkel. Apakah kamu yakin ingin membatalkan pesanan ini?"
+        android:textColor="#666666"
+        android:textSize="13sp" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:layout_marginBottom="10dp"
+        android:text="Alasan pembatalan"
+        android:textColor="#212121"
+        android:textSize="14sp"
+        android:textStyle="bold" />
+
+    <!-- RADIO GROUP ALASAN PEMBATALAN -->
+    <RadioGroup
+        android:id="@+id/rgAlasanPembatalan"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <RadioButton
+            android:id="@+id/rbAlasan1"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:background="@drawable/bg_schedule_option"
+            android:buttonTint="@color/radio_button_tint"
+            android:checked="true"
+            android:gravity="center_vertical"
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp"
+            android:text="Ingin mengubah jadwal"
+            android:textColor="#212121"
+            android:textSize="14sp" />
+
+        <RadioButton
+            android:id="@+id/rbAlasan2"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:layout_marginTop="8dp"
+            android:background="@drawable/bg_schedule_option"
+            android:buttonTint="@color/radio_button_tint"
+            android:gravity="center_vertical"
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp"
+            android:text="Salah memilih layanan"
+            android:textColor="#212121"
+            android:textSize="14sp" />
+
+        <RadioButton
+            android:id="@+id/rbAlasan3"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:layout_marginTop="8dp"
+            android:background="@drawable/bg_schedule_option"
+            android:buttonTint="@color/radio_button_tint"
+            android:gravity="center_vertical"
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp"
+            android:text="Menemukan bengkel lain"
+            android:textColor="#212121"
+            android:textSize="14sp" />
+
+        <RadioButton
+            android:id="@+id/rbAlasan4"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:layout_marginTop="8dp"
+            android:background="@drawable/bg_schedule_option"
+            android:buttonTint="@color/radio_button_tint"
+            android:gravity="center_vertical"
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp"
+            android:text="Lainnya"
+            android:textColor="#212121"
+            android:textSize="14sp" />
+
+    </RadioGroup>
+
+    <!-- ACTION BUTTONS -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="20dp"
+        android:orientation="horizontal">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnBatalModal"
+            style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+            android:layout_width="0dp"
+            android:layout_height="50dp"
+            android:layout_marginEnd="8dp"
+            android:layout_weight="1"
+            android:text="Kembali"
+            android:textAllCaps="false"
+            android:textColor="#212121"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            app:cornerRadius="12dp"
+            app:strokeColor="#212121"
+            app:strokeWidth="1dp" />
+
+        <Button
+            android:id="@+id/btnYaBatalkanModal"
+            android:layout_width="0dp"
+            android:layout_height="50dp"
+            android:layout_marginStart="8dp"
+            android:layout_weight="1"
+            android:backgroundTint="#C62828"
+            android:text="Ya, Batalkan"
+            android:textAllCaps="false"
+            android:textColor="#FFFFFF"
+            android:textSize="14sp"
+            android:textStyle="bold" />
+
+    </LinearLayout>
+
+</LinearLayout>

@@ -1,0 +1,46 @@
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@color/white" android:fillViewport="true">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:paddingBottom="24dp">
+        <!--  ================= HEADER =================  -->
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:paddingStart="16dp" android:paddingEnd="16dp" android:paddingTop="14dp" android:paddingBottom="14dp">
+            <!--  TOMBOL BACK  -->
+            <ImageButton android:id="@+id/btnBackTambahLokasi" android:layout_width="44dp" android:layout_height="44dp" android:background="?attr/selectableItemBackgroundBorderless" android:contentDescription="Kembali" android:padding="10dp" android:src="@drawable/ic_back" app:tint="@android:color/black"/>
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:layout_marginStart="8dp">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Tambah Lokasi" android:textColor="@android:color/black" android:textSize="18sp" android:textStyle="bold"/>
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Tambahkan alamat untuk memudahkan pemesanan mekanik" android:textColor="#777777" android:textSize="11sp" android:layout_marginTop="2dp"/>
+            </LinearLayout>
+        </LinearLayout>
+        <!--  ================= INTRO =================  -->
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:layout_marginStart="16dp" android:layout_marginEnd="16dp" android:layout_marginTop="10dp" android:padding="16dp" android:background="#FFF8E1">
+            <!--  ICON LOKASI  -->
+            <FrameLayout android:layout_width="50dp" android:layout_height="50dp" android:background="@drawable/bg_location_icon">
+                <ImageView android:layout_width="27dp" android:layout_height="27dp" android:layout_gravity="center" android:src="@drawable/location_on" android:contentDescription="Lokasi" app:tint="@color/primary_yellow"/>
+            </FrameLayout>
+            <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginStart="10dp" android:text="Pastikan alamat yang kamu masukkan lengkap agar mekanik lebih mudah menemukan lokasi." android:textColor="#665500" android:textSize="12sp" android:lineSpacingExtra="2dp"/>
+        </LinearLayout>
+        <!--  ================= GUNAKAN LOKASI SAAT INI =================  -->
+        <Button android:id="@+id/btnGunakanLokasiSaatIni" android:layout_width="match_parent" android:layout_height="48dp" android:layout_marginStart="16dp" android:layout_marginEnd="16dp" android:layout_marginTop="14dp" android:text="Gunakan Lokasi Saat Ini" android:textColor="@android:color/black" android:textSize="14sp" android:textStyle="bold" android:textAllCaps="false" android:backgroundTint="#FFF8E1" app:cornerRadius="12dp" app:strokeColor="@color/primary_yellow" app:strokeWidth="1dp" style="@style/Widget.MaterialComponents.Button.OutlinedButton"/>
+        <TextView android:id="@+id/tvStatusLokasiGps" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginStart="16dp" android:layout_marginEnd="16dp" android:layout_marginTop="6dp" android:gravity="center" android:text="" android:textColor="#777777" android:textSize="11sp" android:visibility="gone"/>
+        <!--  ================= FORM =================  -->
+        <androidx.cardview.widget.CardView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginStart="16dp" android:layout_marginEnd="16dp" android:layout_marginTop="20dp" app:cardCornerRadius="16dp" app:cardElevation="3dp">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="18dp">
+                <!--  NAMA LOKASI  -->
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Nama Lokasi" android:textColor="@android:color/black" android:textSize="14sp" android:textStyle="bold"/>
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Contoh: Rumah, Kantor, atau Kos" android:textColor="#888888" android:textSize="11sp" android:layout_marginTop="3dp" android:layout_marginBottom="7dp"/>
+                <EditText android:id="@+id/etNamaLokasi" android:layout_width="match_parent" android:layout_height="52dp" android:hint="Masukkan nama lokasi" android:textSize="14sp" android:singleLine="true" android:paddingStart="14dp" android:paddingEnd="14dp" android:backgroundTint="#DDDDDD"/>
+                <!--  ALAMAT  -->
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Alamat Lengkap" android:textColor="@android:color/black" android:textSize="14sp" android:textStyle="bold" android:layout_marginTop="20dp"/>
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Masukkan alamat tempat mekanik akan datang" android:textColor="#888888" android:textSize="11sp" android:layout_marginTop="3dp" android:layout_marginBottom="7dp"/>
+                <EditText android:id="@+id/etAlamatLengkap" android:layout_width="match_parent" android:layout_height="90dp" android:hint="Masukkan alamat lengkap" android:textSize="14sp" android:gravity="top" android:inputType="textMultiLine" android:padding="14dp" android:backgroundTint="#DDDDDD"/>
+                <!--  PATOKAN  -->
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:layout_marginTop="20dp">
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Patokan" android:textColor="@android:color/black" android:textSize="14sp" android:textStyle="bold"/>
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text=" (Opsional)" android:textColor="#999999" android:textSize="11sp"/>
+                </LinearLayout>
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Contoh: dekat minimarket, sebelah masjid" android:textColor="#888888" android:textSize="11sp" android:layout_marginTop="3dp" android:layout_marginBottom="7dp"/>
+                <EditText android:id="@+id/etPatokan" android:layout_width="match_parent" android:layout_height="52dp" android:hint="Masukkan patokan lokasi" android:textSize="14sp" android:singleLine="true" android:paddingStart="14dp" android:paddingEnd="14dp" android:backgroundTint="#DDDDDD"/>
+            </LinearLayout>
+        </androidx.cardview.widget.CardView>
+        <!--  ================= BUTTON =================  -->
+        <Button android:id="@+id/btnSimpanLokasi" android:layout_width="match_parent" android:layout_height="52dp" android:layout_marginStart="16dp" android:layout_marginEnd="16dp" android:layout_marginTop="20dp" android:text="Simpan Lokasi" android:textColor="@android:color/black" android:textSize="15sp" android:textStyle="bold" android:backgroundTint="@color/primary_yellow" app:cornerRadius="14dp"/>
+    </LinearLayout>
+</ScrollView>

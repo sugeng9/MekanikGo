@@ -1,0 +1,248 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#FFFFFF">
+
+    <!-- ====================================================== -->
+    <!-- HEADER -->
+    <!-- ====================================================== -->
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="68dp"
+        android:background="#FFFFFF"
+        android:gravity="center_vertical"
+        android:paddingStart="20dp"
+        android:paddingEnd="20dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Pesanan Saya"
+            android:textColor="#202124"
+            android:textSize="20sp"
+            android:textStyle="bold" />
+
+    </LinearLayout>
+
+    <!-- GARIS HEADER -->
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="#F0F0F0" />
+
+    <!-- ====================================================== -->
+    <!-- TAB STATUS -->
+    <!-- ====================================================== -->
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="58dp"
+        android:background="#FFFFFF"
+        android:orientation="horizontal"
+        android:paddingStart="4dp"
+        android:paddingEnd="4dp">
+
+        <!-- ================================================== -->
+        <!-- MENUNGGU -->
+        <!-- ================================================== -->
+
+        <LinearLayout
+            android:id="@+id/layoutMenunggu"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/tabMenunggu"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Menunggu"
+                android:textColor="#202124"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+
+            <View
+                android:id="@+id/indicatorMenunggu"
+                android:layout_width="34dp"
+                android:layout_height="3dp"
+                android:layout_marginTop="8dp"
+                android:background="@color/primary_yellow" />
+
+        </LinearLayout>
+
+        <!-- ================================================== -->
+        <!-- DIPROSES -->
+        <!-- ================================================== -->
+
+        <LinearLayout
+            android:id="@+id/layoutDiproses"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/tabDiproses"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Diproses"
+                android:textColor="#999999"
+                android:textSize="13sp" />
+
+            <View
+                android:id="@+id/indicatorDiproses"
+                android:layout_width="34dp"
+                android:layout_height="3dp"
+                android:layout_marginTop="8dp"
+                android:background="@color/primary_yellow"
+                android:visibility="invisible" />
+
+        </LinearLayout>
+
+        <!-- ================================================== -->
+        <!-- SELESAI -->
+        <!-- ================================================== -->
+
+        <LinearLayout
+            android:id="@+id/layoutSelesai"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/tabSelesai"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Selesai"
+                android:textColor="#999999"
+                android:textSize="13sp" />
+
+            <View
+                android:id="@+id/indicatorSelesai"
+                android:layout_width="34dp"
+                android:layout_height="3dp"
+                android:layout_marginTop="8dp"
+                android:background="@color/primary_yellow"
+                android:visibility="invisible" />
+
+        </LinearLayout>
+
+        <!-- ================================================== -->
+        <!-- DIBATALKAN -->
+        <!-- ================================================== -->
+
+        <LinearLayout
+            android:id="@+id/layoutDibatalkan"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/tabDibatalkan"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Dibatalkan"
+                android:textColor="#999999"
+                android:textSize="13sp" />
+
+            <View
+                android:id="@+id/indicatorDibatalkan"
+                android:layout_width="34dp"
+                android:layout_height="3dp"
+                android:layout_marginTop="8dp"
+                android:background="@color/primary_yellow"
+                android:visibility="invisible" />
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+    <!-- ====================================================== -->
+    <!-- DAFTAR PESANAN DAN EMPTY STATE -->
+    <!-- ====================================================== -->
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvPesanan"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:clipToPadding="false"
+            android:overScrollMode="never"
+            android:paddingStart="14dp"
+            android:paddingEnd="14dp"
+            android:paddingTop="8dp"
+            android:paddingBottom="18dp"
+            android:scrollbars="none" />
+
+        <!-- EMPTY STATE -->
+        <LinearLayout
+            android:id="@+id/layoutEmptyPesanan"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:paddingStart="32dp"
+            android:paddingEnd="32dp"
+            android:visibility="gone">
+
+            <ImageView
+                android:id="@+id/imgEmptyPesanan"
+                android:layout_width="96dp"
+                android:layout_height="96dp"
+                android:src="@drawable/ic_menunggu"
+                android:contentDescription="Ilustrasi pesanan kosong"
+                android:scaleType="fitCenter"
+                app:tint="#B0B0B0" />
+
+            <TextView
+                android:id="@+id/tvEmptyTitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:text="Belum Ada Pesanan"
+                android:textColor="#212121"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                android:gravity="center" />
+
+            <TextView
+                android:id="@+id/tvEmptyDescription"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="Pesanan kamu akan muncul di sini."
+                android:textColor="#757575"
+                android:textSize="13sp"
+                android:gravity="center"
+                android:lineSpacingExtra="3dp" />
+
+        </LinearLayout>
+
+    </FrameLayout>
+</LinearLayout>

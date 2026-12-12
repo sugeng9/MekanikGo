@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- PERIZINAN APLIKASI (INTERNET, GPS REAL-TIME, FOREGROUND SERVICE & GALERI) -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_LOCATION" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32" />
+
+    <application
+        android:allowBackup="true"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.Mekanikgo">
+
+        <!-- ====================================================== -->
+        <!-- 1. PINTU UTAMA / DETEKSI AKTOR (PILIH AKTOR)          -->
+        <!-- ====================================================== -->
+        <activity
+            android:name=".PilihAktorActivity"
+            android:exported="true"
+            android:label="MekanikGo - Pilih Aktor"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- ====================================================== -->
+        <!-- 2. HALAMAN UTAMA AKTOR PELANGGAN                       -->
+        <!-- ====================================================== -->
+        <activity
+            android:name=".MainActivity"
+            android:exported="false"
+            android:label="MekanikGo - Pelanggan"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!-- ====================================================== -->
+        <!-- 3. HALAMAN UTAMA AKTOR MEKANIK / BENGKEL              -->
+        <!-- ====================================================== -->
+        <activity
+            android:name=".ui_mekanik.MekanikActivity"
+            android:exported="false"
+            android:label="MekanikGo - Mekanik"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!-- ====================================================== -->
+        <!-- 4. SERVICE LOKASI REALTIME MEKANIK                     -->
+        <!-- ====================================================== -->
+        <service
+            android:name=".service.LocationTrackingService"
+            android:enabled="true"
+            android:exported="false"
+            android:foregroundServiceType="location" />
+
+    </application>
+
+</manifest>

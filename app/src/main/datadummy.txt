@@ -1,0 +1,25 @@
+Teknik Informatika (HMTI): NIM 120150001 (Rizky Firmansyah) 
+→
+→ Hak suara: BEM, MPM, & HMTI
+Teknik Mesin (HMM): NIM 120110001 (Budi Santoso) 
+→
+→ Hak suara: BEM, MPM, & HMM
+Teknik Elektro (HIMATRO): NIM 120120001 (Ahmad Fauzi) 
+→
+→ Hak suara: BEM, MPM, & HIMATRO
+Teknik Perkapalan (HIMKA): NIM 120130001 (Rian Perdana) 
+→
+→ Hak suara: BEM, MPM, & HIMKA
+Administrasi Niaga (HIMANIA): NIM 120140001 (Dewi Lestari) 
+→
+→ Hak suara: BEM, MPM, & HIMANIA
+Bahasa (LEDSA): NIM 120160001 (Siti Aminah) 
+→
+→ Hak suara: BEM, MPM, & LEDSA
+Kemaritiman (HTK): NIM 120170001 (Doni Pratama) 
+→
+→ Hak suara: BEM, MPM, & HTK
+NIM: 120150001
+Nama: Fajar Pratama
+Jurusan / Prodi: Teknik Sipil
+PIN: 123456

@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+
+    <!-- ISI CHAT -->
+    <LinearLayout
+        android:id="@+id/chatItem"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingStart="20dp"
+        android:paddingTop="14dp"
+        android:paddingEnd="14dp"
+        android:paddingBottom="14dp"
+        android:clickable="true"
+        android:focusable="true"
+        android:background="?attr/selectableItemBackground">
+
+        <!-- CHECKBOX -->
+        <CheckBox
+            android:id="@+id/cbPilihChat"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:layout_marginEnd="4dp"
+            android:buttonTint="@color/primary_yellow"
+            android:visibility="gone" />
+
+        <!-- AVATAR -->
+        <TextView
+            android:id="@+id/tvAvatarChat"
+            android:layout_width="52dp"
+            android:layout_height="52dp"
+            android:gravity="center"
+            android:text="S"
+            android:textColor="@color/white"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            android:background="@color/primary_yellow" />
+
+        <!-- INFORMASI CHAT -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:layout_marginStart="14dp">
+
+            <!-- NAMA PELANGGAN -->
+            <TextView
+                android:id="@+id/tvNamaChat"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Sulestari"
+                android:textColor="@color/primary_black"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                android:maxLines="1"
+                android:ellipsize="end" />
+
+            <!-- NAMA BENGKEL -->
+            <TextView
+                android:id="@+id/tvSubjudulChat"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:text="Rezeki Motor"
+                android:textColor="@color/primary_yellow"
+                android:textSize="13sp"
+                android:textStyle="bold"
+                android:maxLines="1"
+                android:ellipsize="end" />
+
+            <!-- LAYANAN + KODE -->
+            <TextView
+                android:id="@+id/tvPesananChat"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="3dp"
+                android:maxLines="1"
+                android:ellipsize="end"
+                android:text="Servis Mesin • MG-001"
+                android:textColor="#555555"
+                android:textSize="12sp" />
+
+            <!-- PESAN TERAKHIR -->
+            <TextView
+                android:id="@+id/tvPesanTerakhir"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="3dp"
+                android:maxLines="1"
+                android:ellipsize="end"
+                android:text="Belum ada pesan."
+                android:textColor="#888888"
+                android:textSize="13sp" />
+
+        </LinearLayout>
+
+        <!-- UNREAD DOT -->
+        <TextView
+            android:id="@+id/tvUnreadDot"
+            android:layout_width="8dp"
+            android:layout_height="8dp"
+            android:layout_marginStart="8dp"
+            android:layout_marginEnd="8dp"
+            android:background="@drawable/bg_chat_unreadg_dot"
+            android:visibility="gone" />
+
+        <!-- PANAH -->
+        <TextView
+            android:id="@+id/tvPanahChat"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="›"
+            android:textColor="#777777"
+            android:textSize="28sp" />
+
+    </LinearLayout>
+
+    <!-- GARIS PEMBATAS -->
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:layout_marginStart="20dp"
+        android:background="#E5E5E5" />
+
+</LinearLayout>

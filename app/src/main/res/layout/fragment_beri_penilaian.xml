@@ -1,0 +1,528 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#FFFFFF"
+    android:fillViewport="true"
+    android:overScrollMode="never">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingBottom="28dp">
+
+        <!-- HEADER -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="64dp"
+            android:background="#FFFFFF"
+            android:gravity="center_vertical"
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp">
+
+            <ImageView
+                android:id="@+id/btnBack"
+                android:layout_width="38dp"
+                android:layout_height="38dp"
+                android:clickable="true"
+                android:contentDescription="Kembali"
+                android:focusable="true"
+                android:padding="9dp"
+                android:src="@drawable/ic_back"
+                app:tint="#171717" />
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="12dp"
+                android:layout_weight="1"
+                android:text="Beri Penilaian"
+                android:textColor="#171717"
+                android:textSize="20sp"
+                android:textStyle="bold" />
+
+        </LinearLayout>
+
+        <!-- GARIS PEMBATAS HEADER -->
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="#F0F0F0" />
+
+
+        <!-- INFO PESANAN -->
+
+        <androidx.cardview.widget.CardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="14dp"
+            android:layout_marginTop="16dp"
+            android:layout_marginEnd="14dp"
+            app:cardBackgroundColor="@color/white"
+            app:cardCornerRadius="16dp"
+            app:cardElevation="2dp"
+            app:cardUseCompatPadding="false">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical">
+
+                    <TextView
+                        android:id="@+id/tvNamaBengkel"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="Nama Bengkel"
+                        android:textColor="@color/primary_black"
+                        android:textSize="16sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/tvKodePesanan"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="ORD-000001"
+                        android:textColor="#777777"
+                        android:textSize="11sp"
+                        android:textStyle="bold" />
+
+                </LinearLayout>
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:layout_marginTop="12dp"
+                    android:layout_marginBottom="14dp"
+                    android:background="#E5E5E5" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:text="Bagaimana pengalaman Anda dengan layanan kami?"
+                    android:textColor="#666666"
+                    android:textSize="13sp" />
+
+
+                <!-- RATING UTAMA -->
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:gravity="center"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/tvStar1"
+                        android:layout_width="48dp"
+                        android:layout_height="52dp"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:gravity="center"
+                        android:text="☆"
+                        android:textColor="@color/primary_yellow"
+                        android:textSize="43sp" />
+
+                    <TextView
+                        android:id="@+id/tvStar2"
+                        android:layout_width="48dp"
+                        android:layout_height="52dp"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:gravity="center"
+                        android:text="☆"
+                        android:textColor="@color/primary_yellow"
+                        android:textSize="43sp" />
+
+                    <TextView
+                        android:id="@+id/tvStar3"
+                        android:layout_width="48dp"
+                        android:layout_height="52dp"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:gravity="center"
+                        android:text="☆"
+                        android:textColor="@color/primary_yellow"
+                        android:textSize="43sp" />
+
+                    <TextView
+                        android:id="@+id/tvStar4"
+                        android:layout_width="48dp"
+                        android:layout_height="52dp"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:gravity="center"
+                        android:text="☆"
+                        android:textColor="@color/primary_yellow"
+                        android:textSize="43sp" />
+
+                    <TextView
+                        android:id="@+id/tvStar5"
+                        android:layout_width="48dp"
+                        android:layout_height="52dp"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:gravity="center"
+                        android:text="☆"
+                        android:textColor="@color/primary_yellow"
+                        android:textSize="43sp" />
+
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/tvLabelRating"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:gravity="center"
+                    android:text="Pilih rating Anda"
+                    android:textColor="@color/primary_black"
+                    android:textSize="14sp"
+                    android:textStyle="bold" />
+
+            </LinearLayout>
+
+        </androidx.cardview.widget.CardView>
+
+
+        <!-- ULASAN -->
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="16dp"
+            android:layout_marginTop="18dp"
+            android:text="Tulis ulasan Anda"
+            android:textColor="@color/primary_black"
+            android:textSize="15sp"
+            android:textStyle="bold" />
+
+        <EditText
+            android:id="@+id/etUlasan"
+            android:layout_width="match_parent"
+            android:layout_height="110dp"
+            android:layout_marginStart="14dp"
+            android:layout_marginTop="8dp"
+            android:layout_marginEnd="14dp"
+            android:background="@drawable/bg_edittext"
+            android:gravity="top|start"
+            android:hint="Ceritakan pengalaman Anda secara detail (opsional)..."
+            android:inputType="textCapSentences|textMultiLine"
+            android:maxLength="500"
+            android:padding="14dp"
+            android:textColor="@color/primary_black"
+            android:textColorHint="#AAAAAA"
+            android:textSize="13sp" />
+
+
+        <!-- ASPEK LAYANAN -->
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="16dp"
+            android:layout_marginTop="18dp"
+            android:text="Nilai aspek layanan"
+            android:textColor="@color/primary_black"
+            android:textSize="15sp"
+            android:textStyle="bold" />
+
+
+        <!-- ASPEK 1: KETEPATAN WAKTU -->
+
+        <androidx.cardview.widget.CardView
+            android:layout_width="match_parent"
+            android:layout_height="54dp"
+            android:layout_marginStart="14dp"
+            android:layout_marginTop="9dp"
+            android:layout_marginEnd="14dp"
+            app:cardBackgroundColor="@color/white"
+            app:cardCornerRadius="12dp"
+            app:cardElevation="1dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingStart="14dp"
+                android:paddingEnd="8dp">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Ketepatan Waktu"
+                    android:textColor="#333333"
+                    android:textSize="13sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tvAspek1Star1"
+                    android:layout_width="24dp"
+                    android:layout_height="40dp"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center"
+                    android:text="☆"
+                    android:textColor="@color/primary_yellow"
+                    android:textSize="20sp" />
+
+                <TextView
+                    android:id="@+id/tvAspek1Star2"
+                    android:layout_width="24dp"
+                    android:layout_height="40dp"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center"
+                    android:text="☆"
+                    android:textColor="@color/primary_yellow"
+                    android:textSize="20sp" />
+
+                <TextView
+                    android:id="@+id/tvAspek1Star3"
+                    android:layout_width="24dp"
+                    android:layout_height="40dp"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center"
+                    android:text="☆"
+                    android:textColor="@color/primary_yellow"
+                    android:textSize="20sp" />
+
+                <TextView
+                    android:id="@+id/tvAspek1Star4"
+                    android:layout_width="24dp"
+                    android:layout_height="40dp"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center"
+                    android:text="☆"
+                    android:textColor="@color/primary_yellow"
+                    android:textSize="20sp" />
+
+                <TextView
+                    android:id="@+id/tvAspek1Star5"
+                    android:layout_width="24dp"
+                    android:layout_height="40dp"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center"
+                    android:text="☆"
+                    android:textColor="@color/primary_yellow"
+                    android:textSize="20sp" />
+
+            </LinearLayout>
+
+        </androidx.cardview.widget.CardView>
+
+
+        <!-- ASPEK 2: KUALITAS PEKERJAAN -->
+
+        <androidx.cardview.widget.CardView
+            android:layout_width="match_parent"
+            android:layout_height="54dp"
+            android:layout_marginStart="14dp"
+            android:layout_marginTop="8dp"
+            android:layout_marginEnd="14dp"
+            app:cardBackgroundColor="@color/white"
+            app:cardCornerRadius="12dp"
+            app:cardElevation="1dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingStart="14dp"
+                android:paddingEnd="8dp">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Kualitas Pekerjaan"
+                    android:textColor="#333333"
+                    android:textSize="13sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tvAspek2Star1"
+                    android:layout_width="24dp"
+                    android:layout_height="40dp"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center"
+                    android:text="☆"
+                    android:textColor="@color/primary_yellow"
+                    android:textSize="20sp" />
+
+                <TextView
+                    android:id="@+id/tvAspek2Star2"
+                    android:layout_width="24dp"
+                    android:layout_height="40dp"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center"
+                    android:text="☆"
+                    android:textColor="@color/primary_yellow"
+                    android:textSize="20sp" />
+
+                <TextView
+                    android:id="@+id/tvAspek2Star3"
+                    android:layout_width="24dp"
+                    android:layout_height="40dp"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center"
+                    android:text="☆"
+                    android:textColor="@color/primary_yellow"
+                    android:textSize="20sp" />
+
+                <TextView
+                    android:id="@+id/tvAspek2Star4"
+                    android:layout_width="24dp"
+                    android:layout_height="40dp"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center"
+                    android:text="☆"
+                    android:textColor="@color/primary_yellow"
+                    android:textSize="20sp" />
+
+                <TextView
+                    android:id="@+id/tvAspek2Star5"
+                    android:layout_width="24dp"
+                    android:layout_height="40dp"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center"
+                    android:text="☆"
+                    android:textColor="@color/primary_yellow"
+                    android:textSize="20sp" />
+
+            </LinearLayout>
+
+        </androidx.cardview.widget.CardView>
+
+
+        <!-- ASPEK 3: SIKAP & KERAMAHAN -->
+
+        <androidx.cardview.widget.CardView
+            android:layout_width="match_parent"
+            android:layout_height="54dp"
+            android:layout_marginStart="14dp"
+            android:layout_marginTop="8dp"
+            android:layout_marginEnd="14dp"
+            app:cardBackgroundColor="@color/white"
+            app:cardCornerRadius="12dp"
+            app:cardElevation="1dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingStart="14dp"
+                android:paddingEnd="8dp">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Sikap &amp; Keramahan"
+                    android:textColor="#333333"
+                    android:textSize="13sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tvAspek3Star1"
+                    android:layout_width="24dp"
+                    android:layout_height="40dp"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center"
+                    android:text="☆"
+                    android:textColor="@color/primary_yellow"
+                    android:textSize="20sp" />
+
+                <TextView
+                    android:id="@+id/tvAspek3Star2"
+                    android:layout_width="24dp"
+                    android:layout_height="40dp"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center"
+                    android:text="☆"
+                    android:textColor="@color/primary_yellow"
+                    android:textSize="20sp" />
+
+                <TextView
+                    android:id="@+id/tvAspek3Star3"
+                    android:layout_width="24dp"
+                    android:layout_height="40dp"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center"
+                    android:text="☆"
+                    android:textColor="@color/primary_yellow"
+                    android:textSize="20sp" />
+
+                <TextView
+                    android:id="@+id/tvAspek3Star4"
+                    android:layout_width="24dp"
+                    android:layout_height="40dp"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center"
+                    android:text="☆"
+                    android:textColor="@color/primary_yellow"
+                    android:textSize="20sp" />
+
+                <TextView
+                    android:id="@+id/tvAspek3Star5"
+                    android:layout_width="24dp"
+                    android:layout_height="40dp"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center"
+                    android:text="☆"
+                    android:textColor="@color/primary_yellow"
+                    android:textSize="20sp" />
+
+            </LinearLayout>
+
+        </androidx.cardview.widget.CardView>
+
+
+        <!-- TOMBOL KIRIM -->
+
+        <Button
+            android:id="@+id/btnKirimPenilaian"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:layout_marginStart="14dp"
+            android:layout_marginTop="20dp"
+            android:layout_marginEnd="14dp"
+            android:backgroundTint="@color/primary_yellow"
+            android:text="Kirim Penilaian"
+            android:textAllCaps="false"
+            android:textColor="@color/primary_black"
+            android:textSize="14sp"
+            android:textStyle="bold" />
+
+    </LinearLayout>
+
+</ScrollView>

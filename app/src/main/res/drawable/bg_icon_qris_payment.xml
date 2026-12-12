@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="#FFF5D9"/>
+            <corners android:radius="12dp"/>
+            <size
+                android:width="44dp"
+                android:height="44dp"/>
+        </shape>
+    </item>
+
+    <item
+        android:drawable="@drawable/ic_qr"
+        android:width="24dp"
+        android:height="24dp"
+        android:gravity="center"/>
+
+</layer-list>

@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_graph_mekanik"
+    app:startDestination="@id/loginMekanikFragment">
+
+    <fragment
+        android:id="@+id/loginMekanikFragment"
+        android:name="com.example.mekanikgo.ui_mekanik.login.LoginMekanikFragment"
+        android:label="Login">
+
+        <action
+            android:id="@+id/action_loginMekanikFragment_to_dashboardMekanikFragment"
+            app:destination="@id/dashboardMekanikFragment"/>
+
+    </fragment>
+
+    <fragment
+        android:id="@+id/dashboardMekanikFragment"
+        android:name="com.example.mekanikgo.ui_mekanik.dashboard.DashboardMekanikFragment"
+        android:label="Dashboard">
+
+        <action
+            android:id="@+id/action_dashboardMekanikFragment_to_orderMekanikFragment"
+            app:destination="@id/orderMekanikFragment"/>
+
+    </fragment>
+
+    <fragment
+        android:id="@+id/orderMekanikFragment"
+        android:name="com.example.mekanikgo.ui_mekanik.pesanan.PesananMekanikFragment"
+        android:label="Pesanan"
+        tools:layout="@layout/fragment_pesanan_mekanik"/>
+
+    <fragment
+        android:id="@+id/notifikasiMekanikFragment"
+        android:name="com.example.mekanikgo.ui_mekanik.notifikasi.NotifikasiMekanikFragment"
+        android:label="Notifikasi" />
+
+    <fragment
+        android:id="@+id/chatMekanikFragment"
+        android:name="com.example.mekanikgo.ui_mekanik.chat.ChatMekanikFragment"
+        android:label="Chat" />
+
+    <fragment
+        android:id="@+id/chatDetailMekanikFragment"
+        android:name="com.example.mekanikgo.ui_mekanik.chat.ChatDetailMekanikFragment"
+        android:label="Chat" />
+
+    <fragment
+        android:id="@+id/profilMekanikFragment"
+        android:name="com.example.mekanikgo.ui_mekanik.akun.AkunMekanikFragment"
+        android:label="Profil" />
+
+    <fragment
+        android:id="@+id/detailPesananMekanikFragment"
+        android:name="com.example.mekanikgo.ui_mekanik.pesanan.DetailPesananMasukFragment"
+        android:label="Detail Pesanan" />
+
+    <fragment
+        android:id="@+id/detailTugasAktifFragment"
+        android:name="com.example.mekanikgo.ui_mekanik.pesanan.DetailTugasAktifFragment"
+        android:label="Detail Tugas Aktif"
+        tools:layout="@layout/fragment_detail_tugas_aktif"/>
+
+    <fragment
+        android:id="@+id/editProfilMekanikFragment"
+        android:name="com.example.mekanikgo.ui_mekanik.akun.EditProfilMekanikFragment"
+        android:label="Edit Profil" />
+
+    <fragment
+        android:id="@+id/riwayatPekerjaanFragment"
+        android:name="com.example.mekanikgo.ui_mekanik.akun.RiwayatPekerjaanFragment"
+        android:label="Riwayat Pekerjaan" />
+
+    <fragment
+        android:id="@+id/ubahPasswordMekanikFragment"
+        android:name="com.example.mekanikgo.ui_mekanik.akun.UbahPasswordMekanikFragment"
+        android:label="Ubah Password" />
+
+    <fragment
+        android:id="@+id/pusatBantuanMekanikFragment"
+        android:name="com.example.mekanikgo.ui_mekanik.akun.PusatBantuanMekanikFragment"
+        android:label="Pusat Bantuan">
+
+        <action
+            android:id="@+id/action_pusatBantuanMekanikFragment_to_riwayatLaporanMekanikFragment"
+            app:destination="@id/riwayatLaporanMekanikFragment" />
+
+    </fragment>
+
+    <fragment
+        android:id="@+id/riwayatLaporanMekanikFragment"
+        android:name="com.example.mekanikgo.ui_mekanik.akun.RiwayatLaporanMekanikFragment"
+        android:label="Riwayat Laporan" />
+
+    <fragment
+        android:id="@+id/kebijakanPrivasiMekanikFragment"
+        android:name="com.example.mekanikgo.ui_mekanik.akun.KebijakanPrivasiMekanikFragment"
+        android:label="Kebijakan Privasi" />
+
+</navigation>

@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="24dp"
+    android:background="@drawable/bg_dialog_rounded">
+
+    <ImageView
+        android:layout_width="64dp"
+        android:layout_height="64dp"
+        android:layout_gravity="center"
+        android:src="@drawable/ic_check_circle"/>
+
+    <TextView
+        android:id="@+id/tvJudulDialog"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Selesaikan Perbaikan"
+        android:textStyle="bold"
+        android:textSize="20sp"
+        android:gravity="center"
+        android:textColor="#212121"
+        android:layout_marginTop="12dp"/>
+
+    <TextView
+        android:id="@+id/tvPesanDialog"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Masukkan total biaya perbaikan (jasa + sparepart) untuk menerbitkan tagihan ke pelanggan:"
+        android:textSize="13sp"
+        android:textColor="#666666"
+        android:gravity="center"
+        android:layout_marginTop="8dp"/>
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:text="Total Biaya (Rp)"
+        android:textColor="#212121"
+        android:textSize="13sp"
+        android:textStyle="bold" />
+
+    <EditText
+        android:id="@+id/etTotalBiaya"
+        android:layout_width="match_parent"
+        android:layout_height="50dp"
+        android:layout_marginTop="6dp"
+        android:background="@drawable/bg_edittext"
+        android:hint="Contoh: 150000"
+        android:inputType="number"
+        android:paddingHorizontal="14dp"
+        android:textColor="#212121"
+        android:textSize="14sp" />
+
+</LinearLayout>
