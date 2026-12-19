@@ -1,3 +1,21 @@
+﻿# Build dan Gradle
 /build
-# Project exclude paths
 /.gradle/
+app/build/
+.cxx/
+
+# Konfigurasi lokal dan IDE
+local.properties
+.idea/
+*.iml
+
+# Artefak dan kunci signing
+*.apk
+*.aab
+*.jks
+*.keystore
+
+# Firebase (opsional)
+app/google-services.json
+
+.DS_Store
