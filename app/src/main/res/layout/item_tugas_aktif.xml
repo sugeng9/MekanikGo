@@ -64,7 +64,7 @@
                 android:layout_height="14dp"
                 android:src="@drawable/ic_clock"
                 android:contentDescription="Waktu pesanan dibuat"
-                android:tint="#999999" />
+                app:tint="#999999" />
 
             <TextView
                 android:id="@+id/tvWaktuPesanan"
