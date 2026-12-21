@@ -224,12 +224,18 @@ class LokasiSayaFragment : Fragment(R.layout.fragment_lokasi_saya) {
         lokasi: Lokasi
     ) {
 
-        // Format URI "geo:" ini dibaca langsung oleh app Google Maps
-        // (atau app peta lain yang terpasang di device user).
-        val uri = Uri.parse(
+        // Lokasi manual belum punya koordinat (0.0, 0.0),
+        // jadi dicari di peta berdasarkan namanya.
+        val namaEncoded = Uri.encode(lokasi.namaLokasi)
+        val tanpaKoordinat = lokasi.latitude == 0.0 && lokasi.longitude == 0.0
+
+        val alamatUri = if (tanpaKoordinat) {
+            "geo:0,0?q=$namaEncoded"
+        } else {
             "geo:${lokasi.latitude},${lokasi.longitude}" +
-                    "?q=${lokasi.latitude},${lokasi.longitude}(${lokasi.namaLokasi})"
-        )
+                    "?q=${lokasi.latitude},${lokasi.longitude}($namaEncoded)"
+        }
+        val uri = Uri.parse(alamatUri)
 
         val intent = Intent(Intent.ACTION_VIEW, uri)
         intent.setPackage("com.google.android.apps.maps")
