@@ -1,6 +1,9 @@
+
 package com.example.mekanikgo.ui_pelanggan.pembayaran
 
 import android.content.Intent
+import android.graphics.Bitmap
+import android.graphics.Color
 import android.os.Bundle
 import android.view.View
 import android.widget.Button
@@ -11,18 +14,13 @@ import android.widget.TextView
 import android.widget.Toast
 import androidx.cardview.widget.CardView
 import androidx.fragment.app.Fragment
-import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
 import com.example.mekanikgo.R
 import com.example.mekanikgo.data.remote.qris.QrisWorkerApi
-import com.example.mekanikgo.util.QrisQrCodeGenerator
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.FirebaseFirestore
-import kotlinx.coroutines.CancellationException
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.Job
-import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
+import com.google.zxing.BarcodeFormat
+import com.google.zxing.qrcode.QRCodeWriter
 import java.text.NumberFormat
 import java.text.SimpleDateFormat
 import java.util.Date
@@ -62,7 +60,6 @@ class PembayaranFragment : Fragment(R.layout.fragment_pembayaran) {
     private var metodePembayaran: String = ""
     private var sedangMemproses = false
     private var qrisUrl: String = ""
-    private var qrGenerateJob: Job? = null
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
@@ -137,12 +134,6 @@ class PembayaranFragment : Fragment(R.layout.fragment_pembayaran) {
         }
 
         loadDetailPembayaran()
-    }
-
-    override fun onDestroyView() {
-        qrGenerateJob?.cancel()
-        qrGenerateJob = null
-        super.onDestroyView()
     }
 
     // Mengatur tampilan pilihan metode.
@@ -302,7 +293,6 @@ class PembayaranFragment : Fragment(R.layout.fragment_pembayaran) {
 
                 // Pembayaran hanya tersedia setelah pesanan selesai.
                 if (statusPesanan != "selesai") {
-                    qrGenerateJob?.cancel()
                     aturVisibilitasMetodePembayaran(false)
                     aturInformasiPembayaran("")
                     cardAreaQris.visibility = View.GONE
@@ -320,7 +310,6 @@ class PembayaranFragment : Fragment(R.layout.fragment_pembayaran) {
 
                 // Total biaya belum tersedia.
                 if (totalBiaya <= 0L) {
-                    qrGenerateJob?.cancel()
                     aturVisibilitasMetodePembayaran(false)
                     aturInformasiPembayaran("")
                     cardAreaQris.visibility = View.GONE
@@ -339,7 +328,6 @@ class PembayaranFragment : Fragment(R.layout.fragment_pembayaran) {
                 when {
                     // PEMBAYARAN SUDAH LUNAS
                     statusPembayaran == "lunas" -> {
-                        qrGenerateJob?.cancel()
                         aturVisibilitasMetodePembayaran(false)
                         aturInformasiPembayaran(metodePembayaran)
 
@@ -360,7 +348,6 @@ class PembayaranFragment : Fragment(R.layout.fragment_pembayaran) {
                     statusPembayaran == "menunggu_konfirmasi" &&
                             metodePembayaran == "cash" -> {
 
-                        qrGenerateJob?.cancel()
                         aturVisibilitasMetodePembayaran(false)
                         aturInformasiPembayaran("cash")
 
@@ -413,7 +400,6 @@ class PembayaranFragment : Fragment(R.layout.fragment_pembayaran) {
 
                     // BELUM MEMILIH METODE PEMBAYARAN
                     else -> {
-                        qrGenerateJob?.cancel()
                         aturVisibilitasMetodePembayaran(true)
                         aturInformasiPembayaran("")
 
@@ -590,9 +576,6 @@ class PembayaranFragment : Fragment(R.layout.fragment_pembayaran) {
     }
 
     private fun tampilkanQris(qrString: String) {
-        if (!isAdded || view == null) return
-
-        qrGenerateJob?.cancel()
         cardAreaQris.visibility = View.VISIBLE
 
         if (qrString.isBlank()) {
@@ -604,42 +587,48 @@ class PembayaranFragment : Fragment(R.layout.fragment_pembayaran) {
             return
         }
 
-        imgKodeQris.setImageDrawable(null)
-        tvInstruksiQris.text = "Sedang menyiapkan kode QR..."
+        try {
+            val ukuran = 800
 
-        qrGenerateJob = viewLifecycleOwner.lifecycleScope.launch {
-            try {
-                val bitmap = withContext(Dispatchers.Default) {
-                    QrisQrCodeGenerator.generateBitmap(
-                        qrString = qrString,
-                        size = QrisQrCodeGenerator.DEFAULT_SIZE
+            val bitMatrix = QRCodeWriter().encode(
+                qrString,
+                BarcodeFormat.QR_CODE,
+                ukuran,
+                ukuran
+            )
+
+            val bitmap = Bitmap.createBitmap(
+                ukuran,
+                ukuran,
+                Bitmap.Config.RGB_565
+            )
+
+            for (x in 0 until ukuran) {
+                for (y in 0 until ukuran) {
+                    bitmap.setPixel(
+                        x,
+                        y,
+                        if (bitMatrix[x, y]) Color.BLACK else Color.WHITE
                     )
                 }
-
-                if (!isAdded || view == null || cardAreaQris.visibility != View.VISIBLE) {
-                    return@launch
-                }
-
-                imgKodeQris.setImageBitmap(bitmap)
-
-                tvInstruksiQris.text =
-                    "Pengujian QRIS ini menggunakan Midtrans Sandbox. Untuk simulasi, bagikan URL QRIS ke laptop lalu buka melalui Midtrans Sandbox Simulator. Jangan gunakan saldo sungguhan."
-            } catch (e: CancellationException) {
-                throw e
-            } catch (e: Exception) {
-                if (!isAdded || view == null) return@launch
-
-                imgKodeQris.setImageDrawable(null)
-
-                tvInstruksiQris.text =
-                    "Kode QR gagal ditampilkan: ${e.localizedMessage}"
-
-                Toast.makeText(
-                    requireContext(),
-                    "Gagal menampilkan kode QR",
-                    Toast.LENGTH_LONG
-                ).show()
             }
+
+            imgKodeQris.setImageBitmap(bitmap)
+
+            tvInstruksiQris.text =
+                "Pengujian QRIS ini menggunakan Midtrans Sandbox. Untuk simulasi, bagikan URL QRIS ke laptop lalu buka melalui Midtrans Sandbox Simulator. Jangan gunakan saldo sungguhan."
+
+        } catch (e: Exception) {
+            imgKodeQris.setImageDrawable(null)
+
+            tvInstruksiQris.text =
+                "Kode QR gagal ditampilkan: ${e.localizedMessage}"
+
+            Toast.makeText(
+                requireContext(),
+                "Gagal menampilkan kode QR",
+                Toast.LENGTH_LONG
+            ).show()
         }
     }
 
@@ -700,7 +689,6 @@ class PembayaranFragment : Fragment(R.layout.fragment_pembayaran) {
 
                     // QRIS SUDAH LUNAS
                     "lunas" -> {
-                        qrGenerateJob?.cancel()
                         statusPembayaran = "lunas"
 
                         btnGantiMetodePembayaran.visibility = View.GONE
@@ -730,7 +718,6 @@ class PembayaranFragment : Fragment(R.layout.fragment_pembayaran) {
 
                     // QRIS KEDALUWARSA
                     "kedaluwarsa", "expire" -> {
-                        qrGenerateJob?.cancel()
                         statusPembayaran = "kedaluwarsa"
 
                         btnGantiMetodePembayaran.visibility = View.GONE
@@ -992,8 +979,6 @@ class PembayaranFragment : Fragment(R.layout.fragment_pembayaran) {
                     loadDetailPembayaran()
                     return@onSuccess
                 }
-
-                qrGenerateJob?.cancel()
 
                 statusPembayaran = "belum_dibayar"
                 metodePembayaran = ""
