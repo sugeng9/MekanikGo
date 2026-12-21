@@ -1,11 +1,9 @@
-
 package com.example.mekanikgo.ui_mekanik.pesanan
 
 import android.Manifest
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
-import android.location.Geocoder
 import android.net.Uri
 import android.os.Bundle
 import android.provider.Settings
@@ -20,16 +18,19 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AlertDialog
 import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
+import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
 import com.bumptech.glide.Glide
 import com.example.mekanikgo.R
 import com.example.mekanikgo.service.LocationTrackingService
+import com.example.mekanikgo.util.GeocoderHelper
 import com.example.mekanikgo.util.OsmTileSource
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.FirebaseFirestore
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.launch
 import org.osmdroid.config.Configuration
 import org.osmdroid.views.MapView
-import java.util.Locale
 
 class DetailTugasAktifFragment :
     Fragment(R.layout.fragment_detail_tugas_aktif) {
@@ -45,6 +46,7 @@ class DetailTugasAktifFragment :
     private var currentMekanikLng: Double? = null
     private var pelangganLat: Double? = null
     private var pelangganLng: Double? = null
+    private var geocodeJob: Job? = null
 
     private val permissionLauncher =
         registerForActivityResult(
@@ -459,12 +461,10 @@ class DetailTugasAktifFragment :
 
         val idPesanan = idPesananTarget ?: return
 
-        LocationTrackingService.startTracking(
+        isTracking = LocationTrackingService.startTracking(
             requireContext(),
             idPesanan
         )
-
-        isTracking = true
     }
 
     private fun hentikanTrackingLokasiService() {
@@ -479,30 +479,28 @@ class DetailTugasAktifFragment :
     // GEOCODING LOKASI PELANGGAN
     // =====================================
 
-    @Suppress("DEPRECATION")
     private fun geocodingPelangganLokasi(alamat: String) {
 
-        val context = context ?: return
+        val appContext = context?.applicationContext ?: return
 
-        Thread {
-            try {
-                val geocoder = Geocoder(
-                    context,
-                    Locale("in", "ID")
-                )
+        geocodeJob?.cancel()
+        geocodeJob = viewLifecycleOwner.lifecycleScope.launch {
+            val result = GeocoderHelper.getFromLocationName(
+                context = appContext,
+                locationName = alamat,
+                maxResults = 1
+            )
 
-                val list =
-                    geocoder.getFromLocationName(alamat, 1)
+            if (!isAdded || view == null) return@launch
 
-                if (!list.isNullOrEmpty()) {
-                    val location = list[0]
+            result.onSuccess { list ->
+                val location = list.firstOrNull()
+                if (location != null) {
                     pelangganLat = location.latitude
                     pelangganLng = location.longitude
                 }
-
-            } catch (_: Exception) {
             }
-        }.start()
+        }
     }
 
     // =====================================
@@ -776,6 +774,8 @@ class DetailTugasAktifFragment :
     }
 
     override fun onDestroyView() {
+        geocodeJob?.cancel()
+        geocodeJob = null
         hentikanTrackingLokasiService()
         super.onDestroyView()
     }
