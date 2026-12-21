@@ -129,9 +129,12 @@ class DashboardMekanikFragment : Fragment(R.layout.fragment_dashboard_mekanik) {
                 if (!doc.exists()) return@addOnSuccessListener
 
                 val boolDuty = doc.getBoolean("isOnDuty")
-                isOnDuty = boolDuty
+
+                val statusText = doc.getString("status")
                     ?: doc.getString("statusMekanik")
-                        ?.equals("Online", ignoreCase = true)
+
+                isOnDuty = boolDuty
+                    ?: statusText?.equals("Online", ignoreCase = true)
                             ?: true
 
                 updateUiStatus(isOnDuty)
@@ -148,9 +151,12 @@ class DashboardMekanikFragment : Fragment(R.layout.fragment_dashboard_mekanik) {
 
         val targetDutyState = !isOnDuty
 
+        val statusText = if (targetDutyState) "Online" else "Offline"
+
         val updateData = mapOf(
             "isOnDuty" to targetDutyState,
-            "statusMekanik" to if (targetDutyState) "Online" else "Offline"
+            "statusMekanik" to statusText,
+            "status" to statusText
         )
 
         db.collection("mekanik")
