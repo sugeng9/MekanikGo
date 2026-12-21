@@ -19,3 +19,9 @@
 # If you keep the line number information, uncomment this to
 # hide the original source file name.
 #-renamesourcefileattribute SourceFile
+
+# Class data untuk Firestore dan Gson tidak boleh diubah namanya
+-keepattributes Signature,*Annotation*
+-keep class com.example.mekanikgo.model.** { *; }
+-keep class com.example.mekanikgo.data.model.** { *; }
+-keep class com.example.mekanikgo.data.remote.** { *; }
