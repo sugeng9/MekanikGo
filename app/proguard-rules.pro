@@ -25,3 +25,6 @@
 -keep class com.example.mekanikgo.model.** { *; }
 -keep class com.example.mekanikgo.data.model.** { *; }
 -keep class com.example.mekanikgo.data.remote.** { *; }
+
+# DTO respons Retrofit/Gson untuk upload foto profil (PR #11)
+-keep class com.example.mekanikgo.network.** { *; }
