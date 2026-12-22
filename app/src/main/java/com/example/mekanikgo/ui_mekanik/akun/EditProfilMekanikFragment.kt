@@ -290,31 +290,40 @@ class EditProfilMekanikFragment : Fragment(R.layout.fragment_edit_profil_mekanik
             .whereEqualTo("mekanikId", uid)
             .get()
             .addOnSuccessListener { result ->
-                var totalSelesai = 0
-                var totalRating = 0.0
-                var countRating = 0
-
-                for (doc in result.documents) {
-                    val status = doc.getString("status") ?: ""
-                    if (status.equals("selesai", ignoreCase = true)) {
-                        totalSelesai++
-                    }
-
-                    val ratingVal = doc.getDouble("rating")
-                    if (ratingVal != null && ratingVal > 0) {
-                        totalRating += ratingVal
-                        countRating++
-                    }
+                val totalSelesai = result.documents.count {
+                    it.getString("status").equals("selesai", ignoreCase = true)
                 }
-
                 tvPesananSelesai.text = "$totalSelesai Pesanan Selesai"
 
-                if (countRating > 0) {
-                    val avgRating = totalRating / countRating
-                    tvRatingMekanik.text = String.format("⭐ %.1f / 5.0 (%d)", avgRating, countRating)
-                } else {
-                    tvRatingMekanik.text = "Belum ada rating"
+                // Rating disimpan di koleksi "rating" dengan ID = ID pesanan.
+                // whereIn Firestore maksimal 30 nilai, jadi dipecah per 30.
+                val daftarTugas = result.documents.map { it.id }.chunked(30).map { ids ->
+                    db.collection("rating")
+                        .whereIn(com.google.firebase.firestore.FieldPath.documentId(), ids)
+                        .get()
                 }
+
+                com.google.android.gms.tasks.Tasks
+                    .whenAllSuccess<com.google.firebase.firestore.QuerySnapshot>(daftarTugas)
+                    .addOnSuccessListener { hasil ->
+                        val daftarRating = hasil
+                            .flatMap { it.documents }
+                            .mapNotNull { it.getDouble("rating") }
+                            .filter { it > 0 }
+
+                        tvRatingMekanik.text = if (daftarRating.isNotEmpty()) {
+                            String.format(
+                                "\u2B50 %.1f / 5.0 (%d)",
+                                daftarRating.average(),
+                                daftarRating.size
+                            )
+                        } else {
+                            "Belum ada rating"
+                        }
+                    }
+                    .addOnFailureListener {
+                        tvRatingMekanik.text = "Belum ada rating"
+                    }
             }
             .addOnFailureListener {
                 tvRatingMekanik.text = "Belum ada rating"
