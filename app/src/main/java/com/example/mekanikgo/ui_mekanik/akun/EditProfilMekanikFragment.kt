@@ -30,7 +30,7 @@ import com.google.android.material.textfield.TextInputLayout
 import com.google.firebase.auth.EmailAuthProvider
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.FirebaseFirestore
-
+import com.example.mekanikgo.util.VehicleTypeMapper
 class EditProfilMekanikFragment : Fragment(R.layout.fragment_edit_profil_mekanik) {
 
     private val db = FirebaseFirestore.getInstance()
@@ -243,12 +243,10 @@ class EditProfilMekanikFragment : Fragment(R.layout.fragment_edit_profil_mekanik
 
                 // SPESIALISASI
                 val vehicleType = doc.getString("vehicleType") ?: ""
-                when {
-                    vehicleType.equals("Motor", ignoreCase = true) -> rbMotor.isChecked = true
-                    vehicleType.equals("Mobil", ignoreCase = true) -> rbMobil.isChecked = true
-                    vehicleType.contains("Mobil", ignoreCase = true) && vehicleType.contains("Motor", ignoreCase = true) -> rbKeduanya.isChecked = true
-                    vehicleType.equals("Keduanya", ignoreCase = true) -> rbKeduanya.isChecked = true
-                    else -> rbMotor.isChecked = true
+                when (VehicleTypeMapper.fromStored(vehicleType)) {
+                    VehicleTypeMapper.Pilihan.MOTOR -> rbMotor.isChecked = true
+                    VehicleTypeMapper.Pilihan.MOBIL -> rbMobil.isChecked = true
+                    VehicleTypeMapper.Pilihan.KEDUANYA -> rbKeduanya.isChecked = true
                 }
 
                 // LAYANAN (ARRAY/LIST)
@@ -348,12 +346,13 @@ class EditProfilMekanikFragment : Fragment(R.layout.fragment_edit_profil_mekanik
         val emailBaru = etEmail.text.toString().trim()
         val telepon = etTelepon.text.toString().trim()
 
-        val vehicleType = when (rgSpesialisasi.checkedRadioButtonId) {
-            R.id.rbMotor -> "Motor"
-            R.id.rbMobil -> "Mobil"
-            R.id.rbKeduanya -> "Motor & Mobil"
-            else -> "Motor"
-        }
+        val vehicleType = VehicleTypeMapper.toStored(
+            when (rgSpesialisasi.checkedRadioButtonId) {
+                R.id.rbMobil -> VehicleTypeMapper.Pilihan.MOBIL
+                R.id.rbKeduanya -> VehicleTypeMapper.Pilihan.KEDUANYA
+                else -> VehicleTypeMapper.Pilihan.MOTOR
+            }
+        )
 
         val selectedServices = ArrayList<String>()
         if (cbServisRingan.isChecked) selectedServices.add("Servis Ringan")
