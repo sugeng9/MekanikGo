@@ -224,11 +224,24 @@ class LokasiSayaFragment : Fragment(R.layout.fragment_lokasi_saya) {
         lokasi: Lokasi
     ) {
 
+        // Koordinat 0.0, 0.0 berarti lokasi manual belum diisi, jadi tidak dibuka di peta.
+        if (lokasi.latitude == 0.0 && lokasi.longitude == 0.0) {
+            Toast.makeText(
+                requireContext(),
+                "Koordinat lokasi belum tersedia",
+                Toast.LENGTH_SHORT
+            ).show()
+
+            return
+        }
+
         // Format URI "geo:" ini dibaca langsung oleh app Google Maps
         // (atau app peta lain yang terpasang di device user).
+        // Nama lokasi di-encode agar spasi, "&", dan tanda kurung tidak merusak URI.
+        val namaAman = Uri.encode(lokasi.namaLokasi)
         val uri = Uri.parse(
             "geo:${lokasi.latitude},${lokasi.longitude}" +
-                    "?q=${lokasi.latitude},${lokasi.longitude}(${lokasi.namaLokasi})"
+                    "?q=${lokasi.latitude},${lokasi.longitude}($namaAman)"
         )
 
         val intent = Intent(Intent.ACTION_VIEW, uri)
