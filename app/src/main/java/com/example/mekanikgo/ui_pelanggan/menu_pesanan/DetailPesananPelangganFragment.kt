@@ -1,11 +1,9 @@
-
 package com.example.mekanikgo.ui_pelanggan.menu_pesanan
 
 import android.content.Context
 import android.content.Intent
 import android.graphics.Color
 import android.graphics.drawable.GradientDrawable
-import android.location.Geocoder
 import android.net.Uri
 import android.os.Bundle
 import android.view.View
@@ -17,13 +15,17 @@ import android.widget.TextView
 import android.widget.Toast
 import androidx.cardview.widget.CardView
 import androidx.fragment.app.Fragment
+import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
 import com.example.mekanikgo.R
+import com.example.mekanikgo.util.GeocoderHelper
 import com.example.mekanikgo.util.OsmTileSource
 import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.google.android.material.card.MaterialCardView
 import com.google.firebase.firestore.FirebaseFirestore
 import com.google.firebase.firestore.ListenerRegistration
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.launch
 import org.osmdroid.config.Configuration
 import org.osmdroid.util.GeoPoint
 import org.osmdroid.views.MapView
@@ -39,6 +41,8 @@ class DetailPesananPelangganFragment :
 
     private val db = FirebaseFirestore.getInstance()
     private var pesananListener: ListenerRegistration? = null
+    private var geocodeJob: Job? = null
+    private var lastGeocodedLokasi: String? = null
 
     private lateinit var tvStatus: TextView
     private lateinit var tvKodePesanan: TextView
@@ -179,7 +183,6 @@ class DetailPesananPelangganFragment :
         }
     }
 
-
     private fun aturTampilanStatus(status: String) {
 
         val warnaLatar: Int
@@ -267,7 +270,6 @@ class DetailPesananPelangganFragment :
         layoutInfoStatus.visibility = View.VISIBLE
     }
 
-
     // ==========================================
     // MEMUAT DATA PESANAN
     // ==========================================
@@ -280,7 +282,7 @@ class DetailPesananPelangganFragment :
             .document(pesananId)
             .addSnapshotListener { doc, error ->
 
-                if (error != null || doc == null || !doc.exists()) {
+                if (!isAdded || view == null || error != null || doc == null || !doc.exists()) {
                     return@addSnapshotListener
                 }
 
@@ -335,16 +337,13 @@ class DetailPesananPelangganFragment :
                 }
 
                 // Data utama pesanan
-
-                // Data utama pesanan
-
                 tvKodePesanan.text = kodePesanan
 
                 tvWaktuPesanan.text =
                     if (waktuPesanan > 0L) {
                         val formatWaktu = SimpleDateFormat(
                             "dd MMM yyyy, HH:mm",
-                            Locale("id", "ID")
+                            Locale.forLanguageTag("id-ID")
                         )
 
                         formatWaktu.format(Date(waktuPesanan))
@@ -381,7 +380,6 @@ class DetailPesananPelangganFragment :
                     if (lokasi.isNotBlank()) lokasi else "-"
 
                 // Warna status dan kotak keterangan
-
                 aturTampilanStatus(status)
 
                 var namaMekanik = ""
@@ -504,7 +502,7 @@ class DetailPesananPelangganFragment :
                         tvStatus.text = "Pesanan Selesai"
 
                         val formatRupiah =
-                            NumberFormat.getCurrencyInstance(Locale("in", "ID"))
+                            NumberFormat.getCurrencyInstance(Locale.forLanguageTag("id-ID"))
                                 .apply {
                                     maximumFractionDigits = 0
                                     minimumFractionDigits = 0
@@ -596,7 +594,6 @@ class DetailPesananPelangganFragment :
                 }
 
                 // Ambil alamat bengkel dari Firestore
-
                 if (bengkelId.isNotBlank()) {
                     db.collection("bengkel")
                         .document(bengkelId)
@@ -633,7 +630,6 @@ class DetailPesananPelangganFragment :
                 }
 
                 // Tombol pembatalan
-
                 btnBatalkanPesanan.setOnClickListener {
                     tampilkanDialogPembatalan(
                         pesananId,
@@ -718,36 +714,38 @@ class DetailPesananPelangganFragment :
     // GEOCODING LOKASI PELANGGAN
     // ==========================================
 
-    @Suppress("DEPRECATION")
     private fun geocodingPelangganLokasi(alamat: String) {
-        Thread {
-            try {
-                val geocoder =
-                    Geocoder(requireContext(), Locale("in", "ID"))
+        val appContext = context?.applicationContext ?: return
+        if (geocodeJob?.isActive == true && lastGeocodedLokasi == alamat) return
 
-                val list =
-                    geocoder.getFromLocationName(alamat, 1)
+        lastGeocodedLokasi = alamat
+        geocodeJob?.cancel()
+        geocodeJob = viewLifecycleOwner.lifecycleScope.launch {
+            val result = GeocoderHelper.getFromLocationName(
+                context = appContext,
+                locationName = alamat,
+                maxResults = 1
+            )
 
-                if (!list.isNullOrEmpty()) {
-                    val location = list[0]
+            if (!isAdded || view == null) return@launch
 
-                    pelangganLat = location.latitude
-                    pelangganLng = location.longitude
+            result.onSuccess { list ->
+                val location = list.firstOrNull() ?: return@onSuccess
+                pelangganLat = location.latitude
+                pelangganLng = location.longitude
 
-                    activity?.runOnUiThread {
-                        if (mekanikLat != null && mekanikLng != null) {
-                            updatePetaPelanggan(
-                                mekanikLat!!,
-                                mekanikLng!!,
-                                pelangganLat,
-                                pelangganLng
-                            )
-                        }
-                    }
+                val mLat = mekanikLat
+                val mLng = mekanikLng
+                if (mLat != null && mLng != null) {
+                    updatePetaPelanggan(
+                        mLat,
+                        mLng,
+                        pelangganLat,
+                        pelangganLng
+                    )
                 }
-            } catch (_: Exception) {
             }
-        }.start()
+        }
     }
 
     // ==========================================
@@ -914,7 +912,7 @@ class DetailPesananPelangganFragment :
             val format =
                 SimpleDateFormat(
                     "dd/MM/yyyy HH:mm",
-                    Locale("in", "ID")
+                    Locale.forLanguageTag("id-ID")
                 ).apply {
                     isLenient = false
                 }
@@ -1146,7 +1144,11 @@ class DetailPesananPelangganFragment :
     }
 
     override fun onDestroyView() {
-        super.onDestroyView()
+        geocodeJob?.cancel()
+        geocodeJob = null
+        lastGeocodedLokasi = null
         pesananListener?.remove()
+        pesananListener = null
+        super.onDestroyView()
     }
 }

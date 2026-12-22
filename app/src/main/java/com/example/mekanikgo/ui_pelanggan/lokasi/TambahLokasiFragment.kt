@@ -2,7 +2,6 @@ package com.example.mekanikgo.ui_pelanggan.lokasi
 
 import android.Manifest
 import android.content.pm.PackageManager
-import android.location.Geocoder
 import android.os.Bundle
 import android.view.View
 import android.widget.Button
@@ -12,13 +11,16 @@ import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
+import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
 import com.example.mekanikgo.R
+import com.example.mekanikgo.util.GeocoderHelper
 import com.google.android.gms.location.FusedLocationProviderClient
 import com.google.android.gms.location.LocationServices
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.FirebaseFirestore
-import java.util.Locale
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.launch
 
 class TambahLokasiFragment : Fragment(R.layout.fragment_tambah_lokasi) {
 
@@ -39,16 +41,19 @@ class TambahLokasiFragment : Fragment(R.layout.fragment_tambah_lokasi) {
     // Koordinat hasil GPS, default 0.0 artinya belum diambil / diisi manual.
     private var latitudeTerpilih = 0.0
     private var longitudeTerpilih = 0.0
+    private var reverseGeocodeJob: Job? = null
 
-    // Launcher buat minta izin lokasi saat runtime (wajib di Android 6+).
+    // Launcher buat minta izin lokasi saat runtime (mendukung lokasi presisi & perkiraan Android 12+).
     // Didaftarkan di sini (bukan di dalam onClickListener) karena aturan
     // ActivityResultContracts: harus didaftarkan sebelum fragment START.
     private val permissionLauncher =
         registerForActivityResult(
-            ActivityResultContracts.RequestPermission()
-        ) { isGranted ->
+            ActivityResultContracts.RequestMultiplePermissions()
+        ) { permissions ->
+            val fineGranted = permissions[Manifest.permission.ACCESS_FINE_LOCATION] == true
+            val coarseGranted = permissions[Manifest.permission.ACCESS_COARSE_LOCATION] == true
 
-            if (isGranted) {
+            if (fineGranted || coarseGranted) {
                 ambilLokasiSaatIni()
             } else {
                 Toast.makeText(
@@ -146,36 +151,44 @@ class TambahLokasiFragment : Fragment(R.layout.fragment_tambah_lokasi) {
         }
     }
 
-    // Cek dulu apakah izin lokasi sudah diberikan. Kalau belum,
-    // minta izin lewat permissionLauncher (hasilnya ditangani di atas,
-    // lalu memanggil ambilLokasiSaatIni() lagi kalau diizinkan).
+    // Cek dulu apakah izin lokasi (presisi atau perkiraan) sudah diberikan.
+    // Kalau belum, minta izin lewat permissionLauncher.
     private fun cekIzinLaluAmbilLokasi() {
+        val ctx = requireContext()
+        val fineGranted = ContextCompat.checkSelfPermission(
+            ctx,
+            Manifest.permission.ACCESS_FINE_LOCATION
+        ) == PackageManager.PERMISSION_GRANTED
+        val coarseGranted = ContextCompat.checkSelfPermission(
+            ctx,
+            Manifest.permission.ACCESS_COARSE_LOCATION
+        ) == PackageManager.PERMISSION_GRANTED
 
-        val sudahDiizinkan =
-            ContextCompat.checkSelfPermission(
-                requireContext(),
-                Manifest.permission.ACCESS_FINE_LOCATION
-            ) == PackageManager.PERMISSION_GRANTED
-
-        if (sudahDiizinkan) {
+        if (fineGranted || coarseGranted) {
             ambilLokasiSaatIni()
         } else {
-            permissionLauncher.launch(Manifest.permission.ACCESS_FINE_LOCATION)
+            permissionLauncher.launch(
+                arrayOf(
+                    Manifest.permission.ACCESS_FINE_LOCATION,
+                    Manifest.permission.ACCESS_COARSE_LOCATION
+                )
+            )
         }
     }
 
-    @Suppress("DEPRECATION")
     private fun ambilLokasiSaatIni() {
+        val ctx = context ?: return
+        val fineGranted = ContextCompat.checkSelfPermission(
+            ctx,
+            Manifest.permission.ACCESS_FINE_LOCATION
+        ) == PackageManager.PERMISSION_GRANTED
+        val coarseGranted = ContextCompat.checkSelfPermission(
+            ctx,
+            Manifest.permission.ACCESS_COARSE_LOCATION
+        ) == PackageManager.PERMISSION_GRANTED
 
-        if (
-            ContextCompat.checkSelfPermission(
-                requireContext(),
-                Manifest.permission.ACCESS_FINE_LOCATION
-            ) != PackageManager.PERMISSION_GRANTED
-        ) {
-            // Harusnya tidak pernah sampai sini karena sudah dicek
-            // sebelumnya, tapi tetap dijaga untuk keamanan (lint juga
-            // mewajibkan pengecekan ini persis sebelum memanggil API lokasi).
+        if (!fineGranted && !coarseGranted) {
+            // Tetap dijaga inline tepat sebelum API lokasi agar lint puas.
             return
         }
 
@@ -185,6 +198,7 @@ class TambahLokasiFragment : Fragment(R.layout.fragment_tambah_lokasi) {
 
         fusedLocationClient.lastLocation
             .addOnSuccessListener { location ->
+                if (!isAdded || view == null) return@addOnSuccessListener
 
                 btnGunakanLokasiSaatIni.isEnabled = true
 
@@ -203,45 +217,51 @@ class TambahLokasiFragment : Fragment(R.layout.fragment_tambah_lokasi) {
                         longitudeTerpilih
                     )
 
-                // Ubah koordinat jadi alamat yang bisa dibaca orang
-                // (reverse geocoding), lalu isikan otomatis ke kolom alamat.
-                try {
-                    val geocoder =
-                        Geocoder(requireContext(), Locale("in", "ID"))
+                val appContext = requireContext().applicationContext
+                reverseGeocodeJob?.cancel()
+                reverseGeocodeJob = viewLifecycleOwner.lifecycleScope.launch {
+                    val result = GeocoderHelper.getFromLocation(
+                        context = appContext,
+                        latitude = latitudeTerpilih,
+                        longitude = longitudeTerpilih,
+                        maxResults = 1
+                    )
 
-                    val hasil =
-                        geocoder.getFromLocation(
-                            latitudeTerpilih,
-                            longitudeTerpilih,
-                            1
-                        )
+                    if (!isAdded || view == null) return@launch
 
-                    if (!hasil.isNullOrEmpty()) {
+                    result.onSuccess { hasil ->
                         val alamatOtomatis =
-                            hasil[0].getAddressLine(0) ?: ""
+                            GeocoderHelper.firstNonBlankAddressLine(hasil.firstOrNull())
 
-                        if (alamatOtomatis.isNotEmpty()) {
+                        if (alamatOtomatis != null) {
                             etAlamat.setText(alamatOtomatis)
                         }
+                    }.onFailure {
+                        // Geocoder butuh koneksi internet/layanan Google.
+                        // Kalau gagal, koordinat tetap tersimpan — user cuma
+                        // perlu isi alamat manual.
+                        Toast.makeText(
+                            requireContext(),
+                            "Koordinat diambil, tapi gagal menerjemahkan ke alamat. " +
+                                    "Isi alamat secara manual.",
+                            Toast.LENGTH_LONG
+                        ).show()
                     }
-                } catch (e: Exception) {
-                    // Geocoder butuh koneksi internet/layanan Google.
-                    // Kalau gagal, koordinat tetap tersimpan — user cuma
-                    // perlu isi alamat manual.
-                    Toast.makeText(
-                        requireContext(),
-                        "Koordinat diambil, tapi gagal menerjemahkan ke alamat. " +
-                                "Isi alamat secara manual.",
-                        Toast.LENGTH_LONG
-                    ).show()
                 }
             }
             .addOnFailureListener {
+                if (!isAdded || view == null) return@addOnFailureListener
 
                 btnGunakanLokasiSaatIni.isEnabled = true
 
                 tvStatusLokasiGps.text =
                     "Gagal mengambil lokasi. Pastikan GPS aktif."
             }
+    }
+
+    override fun onDestroyView() {
+        reverseGeocodeJob?.cancel()
+        reverseGeocodeJob = null
+        super.onDestroyView()
     }
 }
