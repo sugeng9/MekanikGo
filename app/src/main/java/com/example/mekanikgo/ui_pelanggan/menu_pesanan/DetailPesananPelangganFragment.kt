@@ -238,6 +238,18 @@ class DetailPesananPelangganFragment :
                 keterangan =
                     "Pesanan ini telah dibatalkan"
             }
+            
+            "ditolak" -> {
+                warnaLatar = Color.parseColor("#FDECEC")
+                warnaIkon = Color.parseColor("#D32F2F")
+                warnaTeksIkon = Color.WHITE
+                warnaKotakInfo = Color.parseColor("#FDECEC")
+                warnaTeksInfo = Color.parseColor("#8B2929")
+                ikon = R.drawable.close
+                keterangan =
+                    "Maaf, pesanan Anda ditolak oleh bengkel"
+            }
+
 
             else -> {
                 warnaLatar = Color.parseColor("#FFF2D2")
@@ -576,6 +588,22 @@ class DetailPesananPelangganFragment :
 
                         tvStatus.text = "Pesanan Dibatalkan"
                     }
+                    
+                    // ==========================================
+                    // STATUS DITOLAK
+                    // ==========================================
+
+                    "ditolak" -> {
+                        cardLiveLocationMekanik.visibility = View.GONE
+                        btnBatalkanPesanan.visibility = View.GONE
+                        btnChatMekanik.visibility = View.GONE
+                        btnBeriRating.visibility = View.GONE
+                        cardPembayaran.visibility = View.GONE
+                        btnBayarSekarang.visibility = View.GONE
+
+                        tvStatus.text = "Pesanan Ditolak"
+                    }
+
                 }
 
                 // ==========================================
